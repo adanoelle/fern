@@ -68,6 +68,32 @@ and wraps `qrenderdoc` with `QT_QPA_PLATFORM="wayland;xcb"`.
 `ldtk` and `renderdoc` are x86_64-only, one of the reasons
 [moss](../machines/moss.md) is parked.
 
+### Pigment's command-line tool
+
+The game's palette and lighting tables are built by `pigment`, the
+command-line tool of the owner's palette program, and the two are
+developed side by side. `gamedev` therefore puts the tool on `PATH` as a
+link, not as a package:
+
+```
+~/.local/bin/pigment -> ~/src/pigment/src-tauri/crates/pigment-cli/target/release/pigment
+```
+
+The link points out of the Nix store at the checkout's own build, so
+rebuilding the tool there (`just cli`, or `just cli-watch` to rebuild on
+every change) changes the binary on `PATH` at once, with no switch. It
+dangles until the tool has been built once, and it assumes Pigment is
+checked out at `~/src/pigment`.
+
+The day-to-day loop needs nothing else from this configuration; the
+recipes live in the two projects:
+
+| Where   | Command          | What it does |
+| ------- | ---------------- | ------------ |
+| Raven   | `just lit-live`  | Runs the game, rebuilds its lighting tables when the palette project is saved or `pigment` is rebuilt, and the game reads them again |
+| Pigment | `just dev`       | Runs the app, to edit the palette project |
+| Pigment | `just cli-watch` | Rebuilds `pigment` whenever its code changes |
+
 ### `CMAKE_PREFIX_PATH` and `PKG_CONFIG_PATH`
 
 Both are set through `home.sessionVariables`, so they are part of the
