@@ -66,6 +66,18 @@ RenderDoc is used as packaged: the configuration sets nothing for it,
 and the nixpkgs build enables upstream's experimental Wayland support
 and wraps `qrenderdoc` with `QT_QPA_PLATFORM="wayland;xcb"`.
 
+On the [work laptop](../machines/work-laptop.md) `ldtk` is built
+differently. LDtk ships as an AppImage, and nixpkgs starts it through
+`appimage-run`, which sets up its filesystem with bubblewrap. Ubuntu
+24.04 lets only programs with an AppArmor profile create user
+namespaces, and a `bwrap` in the Nix store has none, so the stock
+package exits at once with `bwrap: setting up uid map: Permission
+denied` and no window. Where `targets.genericLinux` is enabled, the
+`gamedev` aspect unpacks the AppImage in the store and runs its binary
+directly, with `--no-sandbox`, against Ubuntu's own libraries. The
+command and the desktop entry are still `ldtk`. NixOS machines keep the
+nixpkgs package.
+
 `ldtk` and `renderdoc` are x86_64-only, one of the reasons
 [moss](../machines/moss.md) is parked.
 
