@@ -30,6 +30,37 @@ _: {
         stb
       ];
 
+      # LDtk ships as an AppImage, and nixpkgs runs it with appimage-run,
+      # which builds its filesystem with bubblewrap. Ubuntu 24.04 lets only
+      # programs with an AppArmor profile create user namespaces, and a
+      # bwrap in the Nix store has none, so there `ldtk` dies at once with
+      # "bwrap: setting up uid map: Permission denied" and no window. On a
+      # foreign distribution the AppImage is unpacked in the store instead
+      # and its own binary run directly, against the host's libraries as an
+      # AppImage expects. --no-sandbox for the same reason as Obsidian
+      # (modules/desktop/obsidian.nix): the setuid sandbox helper cannot be
+      # setuid in the store.
+      ldtk =
+        if config.targets.genericLinux.enable then
+          let
+            unpacked = pkgs.appimageTools.extract {
+              pname = "ldtk";
+              inherit (pkgs.ldtk) version;
+              src = "${pkgs.ldtk}/share/ldtk.AppImage";
+            };
+          in
+          pkgs.runCommand "ldtk-unpacked-${pkgs.ldtk.version}" { } ''
+            mkdir -p $out/bin
+            cat > $out/bin/ldtk <<EOF
+            #!${pkgs.runtimeShell}
+            exec ${unpacked}/ldtk --no-sandbox "\$@"
+            EOF
+            chmod +x $out/bin/ldtk
+            ln -s ${pkgs.ldtk}/share $out/share
+          ''
+        else
+          pkgs.ldtk;
+
       cmakePrefixPath = lib.concatMapStringsSep ":" (p: "${p}") gameLibs;
       pkgConfigPath = lib.concatMapStringsSep ":" (p: "${p}/lib/pkgconfig") gameLibs;
     in
@@ -37,9 +68,9 @@ _: {
       home = {
         packages =
           gameLibs
+          ++ [ ldtk ]
           ++ (with pkgs; [
             tiled
-            ldtk
             aseprite
             heaptrack
             renderdoc
