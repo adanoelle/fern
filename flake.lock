@@ -236,11 +236,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795204277,
-        "narHash": "sha256-uv9/e3zYAjYaNiI7PxK6Xyy7R2CRYrRbIDbi5vGO4bY=",
+        "lastModified": 1797443092,
+        "narHash": "sha256-A+Kdfqf3ehLxaW3QbZ+/ZxAEW0+tDFObHYcMajLFoos=",
         "owner": "adanoelle",
         "repo": "garden",
-        "rev": "9cd04c62d018fb0d590e597a482748ba32d9e4c8",
+        "rev": "5055fde8eab903bc07e42de1a8f1dabd5cdd1232",
         "type": "github"
       },
       "original": {
