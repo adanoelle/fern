@@ -38,6 +38,8 @@
       den.aspects.gaming-hm
       den.aspects.music
       den.aspects.gamedev
+      # The Garden collection, with its daily backup
+      den.aspects.garden-app
     ];
 
     nixos =
