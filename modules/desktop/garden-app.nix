@@ -7,6 +7,11 @@
 # Mod+C brings the collection up: it focuses the open window, or starts
 # Garden if it is not running.
 #
+# The archive is backed up every day into ~/garden/backups by Garden's
+# own module. That folder is on the same disk as the archive, so it
+# covers a mistake and not a lost disk; a machine with somewhere better
+# to put it sets `services.garden-backup.destination` itself.
+#
 # This is a different thing from garden-shell, which provides the
 # palette and the bar (modules/garden.nix).
 { inputs, ... }:
@@ -38,6 +43,13 @@
       };
     in
     {
+      imports = [ inputs.garden.homeModules.default ];
+
+      services.garden-backup = {
+        enable = true;
+        destination = lib.mkDefault "${config.home.homeDirectory}/garden/backups";
+      };
+
       # The package ships its own launcher entry.
       home.packages = [
         garden
