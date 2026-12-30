@@ -77,6 +77,7 @@ quirks come from the nixos-hardware import, not from the role.
 | `game-audio` | trackers, a sound-effect tool, REAPER, `ffmpeg`, `sox` | the light audio set; same page |
 | `gaming-hm` | MangoHud, ProtonUp-Qt, Lutris, Protontricks | user side of gaming |
 | `obs` | OBS Studio with capture plugins | recording playtests and process videos; hardware encoding through VA-API |
+| `record-backups` | a timer that copies the Mise and Cairn records every day into `backups` beside each | the records live on this machine; the copies are on the same disk, so they cover a mistake and not a lost disk |
 
 ## Hardware facts in the host aspect
 

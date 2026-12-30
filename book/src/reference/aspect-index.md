@@ -147,6 +147,7 @@ otherwise.
 | `postgres` | `modules/cli/postgres.nix` | home | psql client and its startup settings | work laptop (not in the bundle) |
 | `rustfs` | `modules/cli/rustfs.nix` | home | `rc`, an S3-compatible object store client | work laptop (not in the bundle) |
 | `theodolite` | `modules/cli/theodolite.nix` | home | Data directory variable for a geocoding tool | work laptop (not in the bundle) |
+| `record-backups` | `modules/cli/record-backups.nix` | home | A daily copy of the Mise and Cairn records, beside each | yarrow (not in the bundle) |
 
 ## User aspects: shells
 

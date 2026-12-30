@@ -55,6 +55,8 @@
       den.aspects.gaming-hm
       # Recording playtests and process videos
       den.aspects.obs
+      # The kitchen and planning records, copied every day
+      den.aspects.record-backups
     ];
 
     nixos =
