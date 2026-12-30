@@ -236,11 +236,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797443092,
-        "narHash": "sha256-A+Kdfqf3ehLxaW3QbZ+/ZxAEW0+tDFObHYcMajLFoos=",
+        "lastModified": 1797530968,
+        "narHash": "sha256-J/mn6/Vu3OTFREOXILB194EC4FIMuuzK1JpHpSS7rPE=",
         "owner": "adanoelle",
         "repo": "garden",
-        "rev": "5055fde8eab903bc07e42de1a8f1dabd5cdd1232",
+        "rev": "7aaea3a8cff1978ab136f4854a55fd1ebc0914d0",
         "type": "github"
       },
       "original": {
@@ -262,11 +262,11 @@
         "rust-overlay": "rust-overlay_2"
       },
       "locked": {
-        "lastModified": 1795120463,
-        "narHash": "sha256-7Dt0tge7klp5R3EZAvDtiUvxB6PUSgk+S6tNLG/6HAY=",
+        "lastModified": 1798645933,
+        "narHash": "sha256-K1Iz+MyD6YRDYRcwXitE3sRM/8IndZXESvxd9csiudo=",
         "owner": "adanoelle",
         "repo": "garden-shell",
-        "rev": "b41c15412dec5a4b0697f6f030ab0c8bccdda0a2",
+        "rev": "ea6b608c50c3895d2b49991fa329331bf259732e",
         "type": "github"
       },
       "original": {
