@@ -179,7 +179,9 @@ nix eval .#nixosConfigurations.<name>.config.system.build.toplevel.drvPath
 invisible to the flake. The `nix eval` line confirms the new host
 evaluates to a system without building it.
 
-Install from the installer with `nixos-install --flake .#<name>`.
+Install from the [installer USB](installer-usb.md): `just usb` makes the
+stick, and `fern-install` on it creates the host key, writes the
+generated hardware file and runs `nixos-install --flake .#<name>`.
 After the first boot `nh` is present, the hostname matches, and the
 `just` recipes work as on any other host.
 

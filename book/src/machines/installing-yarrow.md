@@ -9,11 +9,15 @@
 Choices already made: ext4, no disk encryption, no hibernation (zram
 swap only), systemd-boot.
 
+The short way is the [installer USB](../operations/installer-usb.md):
+`just usb` makes the stick, and `fern-install` on it runs steps 1 to 4
+below. This page is those steps by hand, and what to check afterwards.
+
 ## Before you start
 
-- A recent **nixos-unstable** installer ISO. The hardware is new, so an
-  older ISO may not bring up Wi-Fi; a USB Ethernet adapter or phone
-  tethering is the fallback.
+- An installer stick: `just usb`, or a recent **nixos-unstable** ISO.
+  The hardware is new, so an older image may not bring up Wi-Fi; a USB
+  Ethernet adapter or phone tethering is the fallback.
 - In the firmware setup (F2 at boot), turn **Secure Boot off**: the
   systemd-boot this configuration installs is not signed.
 - fern within reach. The age key that can re-encrypt the secrets

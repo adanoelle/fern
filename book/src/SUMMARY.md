@@ -49,6 +49,7 @@
 - [Day to Day](operations/day-to-day.md)
 - [Adding an Aspect](operations/adding-an-aspect.md)
 - [Adding a Host](operations/adding-a-host.md)
+- [Installer USB](operations/installer-usb.md)
 - [Troubleshooting](operations/troubleshooting.md)
 
 # Reference
