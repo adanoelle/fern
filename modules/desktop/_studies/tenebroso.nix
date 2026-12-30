@@ -19,7 +19,7 @@ in
       src = fetchurl {
         name = "caravaggio-denial-of-saint-peter.jpg";
         url = "https://images.metmuseum.org/CRDImages/ep/original/DP-12413-001.jpg";
-        hash = "sha256-VmYWhyymiqkwGpH06OvXYxQzzEI1j5Y+MjDL5t2RPeo=";
+        hash = "sha256-5KK8pXJ2cIiXgIFn/h7FVMYEWFykfldCwClpxkSJGzg=";
       };
       # The three heads and the pointing hands.
       ultrawide.top = 100;
