@@ -38,6 +38,14 @@ update:
 bump input:
     nix flake update {{input}}
 
+# Build the installer image (result-iso/iso/)
+iso:
+    nix build .#installer-iso -o result-iso
+
+# Build the installer and write it to a USB drive you pick
+usb:
+    nix run .#write-usb
+
 # Garbage-collect old generations (nh smart clean)
 gc:
     nh clean all --keep 5 --keep-since 7d

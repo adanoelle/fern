@@ -39,6 +39,7 @@ just fmt          # format Nix files (nixfmt)
 just check        # nix flake check
 just lint         # fmt + check + statix + deadnix
 just gc           # smart garbage-collect (nh clean)
+just usb          # build the installer and write it to a USB drive
 just diff-gen     # diff last two system generations
 just book-serve   # mdBook docs with live reload
 direnv allow      # one-time; devShell auto-activates via .envrc
@@ -136,6 +137,9 @@ explicitly by a parent module.
 3. `just check`, `just test`, commit
 
 ### A new machine
+
+`just usb` makes an installer stick whose `fern-install` helper runs the
+on-machine parts of the steps below (book: operations/installer-usb.md).
 
 1. Generate `hosts/<name>/hardware.nix` on the machine
 2. Add topology: `den.hosts.<system>.<name>.users.ada = { };`
