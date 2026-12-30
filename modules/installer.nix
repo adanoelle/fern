@@ -42,9 +42,10 @@
                   nixpkgs.config.allowUnfree = true;
                   hardware.enableAllFirmware = true;
 
-                  # `nmtui` for Wi-Fi, whatever the installer's default is
-                  networking.networkmanager.enable = true;
-                  networking.wireless.enable = lib.mkForce false;
+                  # Wi-Fi is `nmtui`: the stock installer already runs
+                  # NetworkManager with wpa_supplicant behind it. Do not
+                  # turn networking.wireless off here; that removes the
+                  # wpa_supplicant unit and leaves Wi-Fi "unavailable".
 
                   nix.settings.experimental-features = [
                     "nix-command"
