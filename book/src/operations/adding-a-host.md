@@ -163,8 +163,13 @@ commit.
 
 The commands are in
 [SOPS-nix: Registering a new machine](../security/sops-nix.md#registering-a-new-machine),
-and [Installing yarrow](../machines/installing-yarrow.md#2-create-the-host-key-and-register-it-for-secrets)
-shows them in sequence with the rest of an install.
+and the [installer USB](installer-usb.md) page shows them in sequence
+with the rest of an install.
+
+A host that needs nothing from `secrets/` can skip this with
+`sops.secrets = lib.mkForce { };` in its host aspect, as
+[yarrow](../machines/yarrow.md) does. It then needs a GitHub key of its
+own.
 
 ## 6. Stage, check, install
 

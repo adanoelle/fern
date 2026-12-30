@@ -3,15 +3,24 @@
 > A walkthrough for the first install of [yarrow](yarrow.md), the
 > Framework Laptop 13 Pro. Its configuration is already in the flake.
 > The install supplies the two things that are missing: the real
-> `hosts/yarrow/hardware.nix`, and the machine's registration as a
-> secrets recipient.
+> `hosts/yarrow/hardware.nix`, and a GitHub key for the machine.
 
 Choices already made: ext4, no disk encryption, no hibernation (zram
-swap only), systemd-boot.
+swap only), systemd-boot, no sops secrets.
 
 The short way is the [installer USB](../operations/installer-usb.md):
-`just usb` makes the stick, and `fern-install` on it runs steps 1 to 4
-below. This page is those steps by hand, and what to check afterwards.
+`just usb` makes the stick, and `fern-install` on it runs steps 1 to 3
+below:
+
+```bash
+fern-install disk /dev/nvme0n1   # check the name with lsblk; erases it
+fern-install key yarrow
+fern-install install yarrow
+```
+
+It insists on the `key` step, but yarrow uses no secrets, so the age key
+that step prints does not have to be registered anywhere. This page is
+the same steps by hand, and what to do and check afterwards.
 
 ## Before you start
 
@@ -20,10 +29,7 @@ below. This page is those steps by hand, and what to check afterwards.
   Ethernet adapter or phone tethering is the fallback.
 - In the firmware setup (F2 at boot), turn **Secure Boot off**: the
   systemd-boot this configuration installs is not signed.
-- fern within reach. The age key that can re-encrypt the secrets
-  (`~/.config/sops/age/keys.txt`) lives there.
-- `nixosConfigurations.yarrow` on `main`, so that the branch made in
-  step 2 contains it.
+- `nixosConfigurations.yarrow` on `main`.
 
 ## 1. Partition and format
 
@@ -46,44 +52,15 @@ sudo mount --mkdir -o umask=077 /dev/disk/by-label/BOOT /mnt/boot
 The labels `nixos` and `BOOT` are the ones the placeholder
 `hosts/yarrow/hardware.nix` uses.
 
-## 2. Create the host key and register it for secrets
+## 2. Bring in the configuration
 
-The `secrets` aspect decrypts with the machine's SSH host key
-(`/etc/ssh/ssh_host_ed25519_key`), so the key has to exist, and be a
-recipient, before the first build. Background is in
-[sops-nix](../security/sops-nix.md).
-
-On yarrow (installer):
-
-```bash
-sudo mkdir -p /mnt/etc/ssh
-sudo ssh-keygen -t ed25519 -N "" -C root@yarrow -f /mnt/etc/ssh/ssh_host_ed25519_key
-nix --extra-experimental-features 'nix-command flakes' \
-  shell nixpkgs#ssh-to-age -c ssh-to-age < /mnt/etc/ssh/ssh_host_ed25519_key.pub
-```
-
-That prints one `age1…` line. It is a public key; get it to fern any
-way that is convenient.
-
-On fern, in a new worktree and branch (for example
-`chore/register-yarrow`):
-
-1. In `.sops.yaml`, replace the commented `host_yarrow` line under
-   `keys` with `- &host_yarrow age1…`, and add `*host_yarrow` to the
-   `age` list of the `secrets/main.yaml` rule.
-2. `sops updatekeys secrets/main.yaml`
-3. Commit and push the branch.
-
-## 3. Bring in the configuration
-
-Back on yarrow:
+On yarrow, in the installer:
 
 ```bash
 sudo mkdir -p /mnt/home/ada/src
 sudo chown "$USER" /mnt/home/ada/src      # so git runs without sudo
 git clone https://github.com/adanoelle/fern /mnt/home/ada/src/fern
 cd /mnt/home/ada/src/fern
-git switch chore/register-yarrow
 
 sudo nixos-generate-config --root /mnt
 cp /mnt/etc/nixos/hardware-configuration.nix hosts/yarrow/hardware.nix
@@ -98,7 +75,7 @@ only sees files git knows about. This is the one time
 afterwards. Ownership of the checkout is handed to `ada` in the next
 step.
 
-## 4. Install
+## 3. Install
 
 ```bash
 sudo nixos-install --flake .#yarrow
@@ -111,28 +88,38 @@ reboot
 password in the configuration, so the `passwd` step is what makes the
 first login possible.
 
-## 5. First boot
+## 4. First boot
 
-Log in as `ada` at the greeter (Niri is the only session), then:
+Log in as `ada` at the greeter (Niri is the only session), connect to
+Wi-Fi, and make the machine's own GitHub key:
+
+```bash
+ssh-keygen -t ed25519 -C "ada@yarrow" -f ~/.ssh/github
+cat ~/.ssh/github.pub     # add at github.com, Settings, SSH and GPG keys
+ssh -T git@github.com     # should greet you by name
+```
+
+`~/.ssh/github` is the name the shared SSH and git configuration
+expects. That configuration also rewrites `https://github.com/` to SSH,
+so nothing can be pulled from or pushed to GitHub until the key is
+added.
+
+Then commit the hardware file and finish the setup:
 
 ```bash
 cd ~/src/fern
+git switch -c feat/yarrow-hardware
 git commit -m "feat(yarrow): add generated hardware configuration"
-git push            # then open the PR for chore/register-yarrow
+git push            # then open a PR for the branch
 
 sudo tailscale up   # one-time, interactive
 fwupdmgr refresh && fwupdmgr update
 ```
 
-The GitHub SSH key (`~/.ssh/github`) arrives through sops, and the
-shared git configuration rewrites `https://github.com/` to SSH, so the
-HTTPS clone pushes over SSH without changing the remote. Both depend on
-step 2 having been done.
-
 From here on, rebuild with `just test` and `just switch`; see
 [Day to day](../operations/day-to-day.md).
 
-## 6. Check the hardware
+## 5. Check the hardware
 
 | Check | How |
 | --- | --- |

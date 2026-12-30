@@ -8,7 +8,8 @@
 
 **Goes on:** fern and yarrow, through the `workstation` role (the
 `secrets` aspect, NixOS side). The work laptop has no sops integration.
-yarrow is not yet a recipient: it is registered during its install.
+yarrow declares no secrets and is not a recipient: `modules/host-yarrow.nix`
+empties `sops.secrets`, and the machine has a GitHub key of its own.
 
 ## Identities
 
@@ -126,9 +127,8 @@ nix shell nixpkgs#ssh-to-age -c ssh-to-age < /mnt/etc/ssh/ssh_host_ed25519_key.p
 ```
 
 The installed system finds the key at `/etc/ssh/ssh_host_ed25519_key`
-and uses it. [Installing yarrow](../machines/installing-yarrow.md) is
-the worked example, including how the registration commit reaches the
-new machine.
+and uses it. `fern-install key <name>` on the
+[installer USB](../operations/installer-usb.md) does the same.
 
 Either way the output is one `age1…` line. It is a public key and can
 be copied by any convenient means.

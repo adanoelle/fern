@@ -23,9 +23,8 @@ been installed:
 - `hosts/yarrow/hardware.nix` is a placeholder (ext4 root and a `/boot`
   by label) so the flake evaluates. The install replaces it with the
   generated file.
-- yarrow is not yet a sops recipient. `.sops.yaml` has a commented
-  `host_yarrow` line; the host key is created and registered during the
-  install, before the first build.
+- yarrow has no GitHub key yet. It uses no sops secrets, so its own key
+  is made by hand after the first login.
 
 Both are steps in [Installing yarrow](installing-yarrow.md).
 
@@ -86,6 +85,7 @@ quirks come from the nixos-hardware import, not from the role.
 | nixos-hardware module | `framework-intel-core-ultra-series3` | model quirks maintained upstream |
 | `boot.kernelPackages` | `pkgs.linuxPackages_latest` | graphics, audio and power support for this platform is still landing upstream |
 | `hardware.graphics.enable` | `true` | Intel graphics on Mesa |
+| `sops.secrets` | empty | the machine has its own GitHub key, which can be revoked alone, so it is not a sops recipient |
 | `services.fprintd.enable` | `false` | see below |
 | `programs.niri.package` | `pkgs.niri` | nixpkgs build, as on fern |
 | System packages | `mesa-demos`, `vulkan-tools` | `glxinfo`, `vulkaninfo` |

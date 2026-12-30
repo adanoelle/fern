@@ -60,7 +60,7 @@
     ];
 
     nixos =
-      { pkgs, ... }:
+      { lib, pkgs, ... }:
       {
         imports = [
           ../hosts/yarrow/hardware.nix
@@ -84,6 +84,12 @@
         boot.kernelPackages = pkgs.linuxPackages_latest;
 
         hardware.graphics.enable = true;
+
+        # yarrow has a GitHub key of its own, made by hand after the
+        # install (book: installing-yarrow), so it needs nothing from
+        # secrets/ and is not a sops recipient. To give it secrets later,
+        # register its host key in .sops.yaml first, then remove this.
+        sops.secrets = lib.mkForce { };
 
         # nixos-hardware turns the fingerprint reader on. Off until it
         # has been tried with tuigreet and the garden lock screen, where
