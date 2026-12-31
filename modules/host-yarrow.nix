@@ -92,9 +92,11 @@
         sops.secrets = lib.mkForce { };
 
         # nixos-hardware turns the fingerprint reader on (fprintd). It
-        # is used for sudo and polkit prompts only. The greeter and the
-        # garden lock screen (PAM service "swaylock") stay password-only:
-        # there PAM would wait on the reader before accepting a password,
+        # is used for sudo, polkit prompts and the other PAM services that
+        # take the default (su, passwd, chsh, vlock, systemd-run0 …). The
+        # greeter, console login and the garden lock screen (PAM service
+        # "swaylock") stay password-only: at the greeter and the lock
+        # screen PAM would wait on the reader before accepting a password,
         # and neither shows a prompt for it. Enrol with `fprintd-enroll`.
         security.pam.services = {
           greetd.fprintAuth = false;

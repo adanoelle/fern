@@ -141,9 +141,9 @@ plan it instead of doing it mid-install.
 
 ## Afterwards
 
-- **Fingerprint reader**: `fprintd-enroll` enrols a finger; sudo and
-  polkit prompts then accept it. The greeter and the lock screen stay
-  password-only; see [yarrow](yarrow.md#what-it-deliberately-leaves-out).
+- **Fingerprint reader**: `fprintd-enroll` enrols a finger; sudo,
+  polkit prompts and most other password checks then accept it. The
+  greeter, console login and the lock screen stay password-only; see [yarrow](yarrow.md#what-it-deliberately-leaves-out).
 - **Recording with an interface**: `studio-mode on` forces 48 kHz and a
   128-frame buffer (`studio-mode on <frames>` for another size);
   `studio-mode off` returns to the defaults. See

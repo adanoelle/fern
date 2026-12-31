@@ -35,6 +35,7 @@
       den.aspects.ripgrep
       den.aspects.rbw
       den.aspects.jq
+      den.aspects.just
     ];
   };
 }

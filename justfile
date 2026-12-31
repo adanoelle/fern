@@ -26,9 +26,9 @@ dry:
 rollback:
     sudo nixos-rebuild switch --rollback
 
-# Bootstrap rebuild (when nh is not yet installed)
-bootstrap:
-    sudo nixos-rebuild test --flake .#fern
+# Bootstrap rebuild (when nh is not yet installed), for this machine or a named host
+bootstrap host=`hostname`:
+    sudo nixos-rebuild test --flake .#{{host}}
 
 # Update all flake inputs
 update:
