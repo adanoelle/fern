@@ -186,6 +186,8 @@ All in the `git-suite` bundle.
 | `brightness-backlight` | `modules/desktop/brightness-backlight.nix` | home | Brightness keys for a built-in panel | yarrow |
 | `idle-suspend` | `modules/desktop/idle-suspend.nix` | home | Suspend when idle on battery | yarrow |
 | `cursor` | `modules/desktop/cursor.nix` | home | The chrome key pointer theme | work laptop, yarrow |
+| `measures-laptop` | `modules/desktop/measures.nix` | home | 10 pt terminals | yarrow |
+| `measures-desk` | `modules/desktop/measures.nix` | home | 16 px window gaps | fern |
 | `wallpaper` | `modules/desktop/wallpaper.nix` | home | Painted wallpapers tied to the active palette; `garden-study` | work laptop, yarrow |
 | `gtk-theme` | `modules/desktop/gtk-theme.nix` | home | GTK applications and Krita follow the active palette | work laptop, yarrow |
 | `reference-board` | `modules/desktop/reference-board.nix` | home | BeeRef reference board, floating, on `Mod+I` | work laptop, yarrow |

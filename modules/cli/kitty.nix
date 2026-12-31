@@ -7,8 +7,9 @@ _: {
         enable = true;
 
         font = {
-          name = "IBM Plex Mono";
-          size = 11;
+          name = "CommitMono";
+          # The desk size; a laptop panel sets its own (desktop/measures.nix)
+          size = lib.mkDefault 11;
         };
 
         settings = {

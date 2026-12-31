@@ -43,6 +43,9 @@ in
 
     homeManager =
       {
+        config,
+        lib,
+        options,
         pkgs,
         ...
       }:
@@ -51,6 +54,18 @@ in
         qs = "${pkgs.quickshell}/bin/qs";
       in
       {
+        # The rendered settings, then garden-themes' border colours for the
+        # active palette. Niri merges the include over what comes before
+        # it and watches the file, so borders follow a palette switch.
+        # Optional: before the first `garden-themes apply` the build-time
+        # colours below are used.
+        programs.niri.config = options.programs.niri.config.default ++ [
+          (inputs.niri.lib.kdl.leaf "include" [
+            { optional = true; }
+            "${config.xdg.configHome}/garden/themes/niri/garden.kdl"
+          ])
+        ];
+
         programs.niri.settings = {
           # Built-in Print action target (default would resurrect ~/Pictures/Screenshots).
           # Garden's window-mode screenshot (`niri msg action screenshot-window`)
@@ -100,15 +115,17 @@ in
 
           # ── Layout ───────────────────────────────────────────
           layout = {
-            gaps = 2;
+            # Windows are sheets on the wall: the gap shows the painting.
+            # The laptop value; desk monitors use desktop/measures.nix.
+            gaps = lib.mkDefault 12;
             center-focused-column = "on-overflow";
             default-column-width.proportion = 0.5;
 
             border = {
               enable = true;
               width = 1;
-              active.color = palette.border;
-              inactive.color = palette.border-sub;
+              active.color = palette.text-2;
+              inactive.color = palette.border;
             };
 
             focus-ring.enable = false;

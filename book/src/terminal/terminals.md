@@ -19,7 +19,7 @@ login ([Niri](../desktop/niri.md)).
 
 | Setting | Value | Why |
 |---|---|---|
-| font | IBM Plex Mono, 11 pt, cell height 120% | |
+| font | Commit Mono, 11 pt (10 on yarrow), cell height 120% | the size is per host, `modules/desktop/measures.nix` |
 | `shell` | the fish binary from the store | fish even where the login shell is not fish (work laptop) |
 | `hide_window_decorations` | yes | the compositor draws borders |
 | `window_padding_width` | `12 16 12 16` | |
