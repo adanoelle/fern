@@ -15,6 +15,8 @@ the repo.
 │   ├── career/         job hunt: résumés, offers, applications
 │   └── FILING.md       this manual (hm-managed symlink)
 ├── notes/            Obsidian vaults — one subdir per vault, nothing loose
+│   └── atelier/        the creative vault: log/ projects/ practice/
+│                       reference/ templates/
 ├── media/
 │   ├── pictures/       photos and images kept for their own sake
 │   ├── screenshots/    tool-written captures (niri, garden shell, satty)
@@ -69,6 +71,9 @@ filing date. Example: `2026-03-14-acme-offer-letter.pdf`.
 - The distinction: **docs are *about* something; notes are the
   thinking itself.** A signed lease → `docs/`. Your analysis of
   whether to sign it → `notes/<vault>/`.
+- `notes/atelier/` is the vault for creative work: the year's plan, a
+  weekly log, and one note per project in `src/`. Its own `CLAUDE.md`
+  is its manual. It is a git repository of its own.
 
 ## work/notes/ — the work vault
 
