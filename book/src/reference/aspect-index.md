@@ -39,7 +39,7 @@ and is not counted; aspects that only it uses are marked.
 | Aspect | File | Side(s) | Description | Goes on |
 | --- | --- | --- | --- | --- |
 | `fern` | `modules/host-fern.nix` | nixos + includes | Desktop workstation: roles, forwarded user layers, zen kernel, studio-interface udev rules | fern |
-| `yarrow` | `modules/host-yarrow.nix` | nixos + includes | Framework laptop: roles, forwarded user layers, nixos-hardware module, latest kernel | yarrow |
+| `yarrow` | `modules/host-yarrow.nix` | nixos + includes | Framework laptop: roles, forwarded user layers, nixos-hardware module, latest kernel, 80% charge limit | yarrow |
 | `moss` | `modules/host-moss.nix` | nixos + includes | Apple Silicon laptop, composed by hand without the workstation role | moss (parked) |
 
 ## User layers
@@ -56,7 +56,7 @@ and is not counted; aspects that only it uses are marked.
 | Aspect | File | Side(s) | Description | Goes on |
 | --- | --- | --- | --- | --- |
 | `workstation` | `modules/roles/workstation.nix` | includes-only | What every graphical x86 host shares: `core`, `nh`, `users`, `secrets-guard`, `secrets`, `greetd`, `fonts`, `audio`, `bluetooth`, `docker` | fern, yarrow |
-| `laptop` | `modules/roles/laptop.nix` | nixos | Power profiles, zram swap, firmware updates | yarrow |
+| `laptop` | `modules/roles/laptop.nix` | nixos | Power profiles, zram swap, firmware updates, no SSH firewall port | yarrow |
 | `dev-machine` | `modules/roles/dev-machine.nix` | includes-only | Host-level development services (`aws-cli`) | fern, yarrow |
 | `homelab` | `modules/roles/homelab.nix` | nixos + includes | Always-on services: `tailscale` with routing features, `radicale` | fern |
 | `server` | `modules/roles/server.nix` | includes-only | Headless role: `core`, `nh`, `users`, `secrets-guard` | no host yet |

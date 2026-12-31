@@ -14,7 +14,9 @@
 
 The aspect's `nixos` side enables `programs.niri`, turns on upower (the
 shell's battery indicator reads it), installs `xwayland-satellite` and
-`quickshell`, and adds the GNOME and GTK desktop portals.
+`quickshell`, and adds the GNOME and GTK desktop portals. It also
+turns on `programs.fuse`, because the document portal mounts a FUSE
+filesystem and fails at login without the `fusermount3` wrapper.
 
 `programs.niri.*` options come from
 [niri-flake](https://github.com/sodiboo/niri-flake), and its NixOS

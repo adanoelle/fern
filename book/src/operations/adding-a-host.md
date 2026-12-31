@@ -139,8 +139,8 @@ cp /mnt/etc/nixos/hardware-configuration.nix hosts/<name>/hardware.nix
 To let the flake evaluate before the machine exists, commit a
 placeholder that declares the root and boot filesystems and
 `nixpkgs.hostPlatform`, and replace the whole file with the generated
-one during installation. `hosts/yarrow/hardware.nix` is such a
-placeholder until yarrow is installed.
+one during installation. `hosts/yarrow/hardware.nix` was such a
+placeholder until yarrow was installed.
 
 ## 4. deadnix exclusion
 

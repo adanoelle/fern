@@ -101,7 +101,8 @@ not `users`.
 `PasswordAuthentication` and `KbdInteractiveAuthentication` off. Because
 of that every account needs an authorised key or a freshly built host is
 unreachable over SSH, which is why the key is set here rather than in a
-user layer.
+user layer. The `laptop` role closes the firewall port, so a laptop's
+sshd answers on the tailnet only.
 
 **Networking.** `networking.networkmanager.enable = true` lives here
 too, so it arrives with the aspect. The `server` role's header notes
