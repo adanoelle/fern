@@ -262,11 +262,11 @@
         "rust-overlay": "rust-overlay_2"
       },
       "locked": {
-        "lastModified": 1798645933,
-        "narHash": "sha256-K1Iz+MyD6YRDYRcwXitE3sRM/8IndZXESvxd9csiudo=",
+        "lastModified": 1798739401,
+        "narHash": "sha256-C8K4fpYADdEdBKHSCiIPi5wqqcaLY3zNhFvuv4HJ8kM=",
         "owner": "adanoelle",
         "repo": "garden-shell",
-        "rev": "ea6b608c50c3895d2b49991fa329331bf259732e",
+        "rev": "9538a48a8e161c45324baa54e44d4fb3233d429c",
         "type": "github"
       },
       "original": {
