@@ -10,23 +10,23 @@
 | | |
 | --- | --- |
 | Topology | `den.hosts.x86_64-linux.yarrow.users.ada` (`modules/hosts.nix`) |
-| Flake output | `nixosConfigurations.yarrow` (evaluates today) |
-| Status | **not installed yet** |
+| Flake output | `nixosConfigurations.yarrow` |
+| Status | installed 2026-12-30 |
 | `system.stateVersion` | `"26.11"`; never bumped once installed |
 | `home.stateVersion` | `"26.11"`, pinned in the host aspect; never bumped once installed |
 
 ## Status
 
-The configuration is complete and evaluates, but the machine has not
-been installed:
+Installed on 2026-12-30 by following
+[Installing yarrow](installing-yarrow.md): ext4 root, no disk
+encryption, zram swap only.
 
-- `hosts/yarrow/hardware.nix` is a placeholder (ext4 root and a `/boot`
-  by label) so the flake evaluates. The install replaces it with the
-  generated file.
-- yarrow has no GitHub key yet. It uses no sops secrets, so its own key
-  is made by hand after the first login.
+- `hosts/yarrow/hardware.nix` is the file generated on the machine.
+- yarrow has a GitHub key of its own (`~/.ssh/github`), made by hand
+  after the first login. It uses no sops secrets.
 
-Both are steps in [Installing yarrow](installing-yarrow.md).
+The disk is not encrypted, so a lost machine means revoking that key on
+GitHub and removing the node from the tailnet.
 
 ## What the host includes
 
@@ -34,7 +34,7 @@ Both are steps in [Installing yarrow](installing-yarrow.md).
 | --- | --- | --- |
 | `boot` | systemd-boot (`modules/boot.nix`) | UEFI x86 machine |
 | `workstation` (role) | `core`, `nh`, `users`, `secrets-guard`, `secrets`, `greetd`, `fonts`, `audio`, `bluetooth`, `docker` | same graphical base as [fern](fern.md) |
-| `laptop` (role) | power profiles, zram swap, firmware updates | battery-powered machine; see below |
+| `laptop` (role) | power profiles, zram swap, firmware updates, no SSH firewall port | battery-powered machine; see below |
 | `dev-machine` (role) | `aws-cli` | see [Containers and cloud](../services/containers-and-cloud.md) |
 | `tailscale` | Tailscale as a plain client | reach the tailnet from anywhere; the routing features stay with the [homelab](../services/homelab.md) role on fern |
 | `audio-laptop` | a noise-suppressed virtual microphone and `studio-mode` | see [Audio](../services/audio.md) |
@@ -44,13 +44,14 @@ Both are steps in [Installing yarrow](installing-yarrow.md).
 
 ### The laptop role
 
-`modules/roles/laptop.nix` sets three things, each with `mkDefault`:
+`modules/roles/laptop.nix` sets four things, each with `mkDefault`:
 
 | Option | Effect |
 | --- | --- |
 | `services.power-profiles-daemon.enable` | balanced / power-saver / performance, switched with `powerprofilesctl` |
 | `zramSwap.enable` | compressed swap in RAM; there is no swap partition and no hibernation |
 | `services.fwupd.enable` | firmware updates through LVFS (`fwupdmgr update`) |
+| `services.openssh.openFirewall` | `false`: sshd gets no port on the networks the laptop joins, and stays reachable over the tailnet, where `tailscale0` is a trusted interface |
 
 Lid-close suspend is the logind default and is not configured. Model
 quirks come from the nixos-hardware import, not from the role.
@@ -87,6 +88,7 @@ quirks come from the nixos-hardware import, not from the role.
 | `hardware.graphics.enable` | `true` | Intel graphics on Mesa |
 | `sops.secrets` | empty | the machine has its own GitHub key, which can be revoked alone, so it is not a sops recipient |
 | `services.fprintd.enable` | `false` | see below |
+| `battery-charge-limit` service | writes `80` to `BAT1/charge_control_end_threshold` at boot | spares the battery; see below |
 | `programs.niri.package` | `pkgs.niri` | nixpkgs build, as on fern |
 | System packages | `mesa-demos`, `vulkan-tools` | `glxinfo`, `vulkaninfo` |
 
@@ -95,6 +97,12 @@ the evaluated configuration it contributes, among other things, the
 `i915` module in the initrd, the `nvme.noacpi=1` kernel parameter and
 fwupd. It only asks for the latest kernel when the default one is too
 old; the host aspect asks for it unconditionally.
+
+The charge limit is held by the embedded controller and exposed by the
+`framework_laptop` kernel module. For a full charge before a trip,
+write `100` to
+`/sys/class/power_supply/BAT1/charge_control_end_threshold` as root; the
+next boot returns it to 80.
 
 `studio-mode on` forces 48 kHz and a small buffer while an audio
 interface is plugged in, and `studio-mode off` releases it. It is part
@@ -123,4 +131,4 @@ See [Day to day](../operations/day-to-day.md).
 | `modules/desktop/brightness-backlight.nix` | backlight keys |
 | `modules/desktop/idle-suspend.nix` | suspend when idle on battery |
 | `modules/audio/audio-laptop.nix` | virtual microphone and `studio-mode` |
-| `hosts/yarrow/hardware.nix` | placeholder until the install |
+| `hosts/yarrow/hardware.nix` | generated hardware configuration |

@@ -96,6 +96,29 @@
         # PAM would wait on the reader before accepting a password.
         services.fprintd.enable = false;
 
+        # Stop charging at 80% to spare the battery. The EC limit is
+        # exposed as charge_control_end_threshold by the framework_laptop
+        # module (from nixos-hardware). That module attaches the attribute
+        # some time after the battery itself appears, so wait for it
+        # instead of relying on a udev rule. For a full charge before a
+        # trip: echo 100 | sudo tee /sys/class/power_supply/BAT1/charge_control_end_threshold
+        systemd.services.battery-charge-limit = {
+          description = "Limit battery charge to 80%";
+          wantedBy = [ "multi-user.target" ];
+          serviceConfig = {
+            Type = "oneshot";
+            RemainAfterExit = true;
+          };
+          script = ''
+            threshold=/sys/class/power_supply/BAT1/charge_control_end_threshold
+            for _ in $(seq 30); do
+              [ -w "$threshold" ] && break
+              sleep 1
+            done
+            echo 80 > "$threshold"
+          '';
+        };
+
         environment.systemPackages = with pkgs; [
           mesa-demos
           vulkan-tools

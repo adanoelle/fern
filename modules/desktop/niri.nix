@@ -33,6 +33,12 @@ in
             xdg-desktop-portal-gtk
           ];
         };
+
+        # The document portal (file access for sandboxed applications)
+        # mounts a FUSE filesystem and needs the setuid fusermount3
+        # wrapper. programs.fuse is off by default; without it
+        # xdg-document-portal.service fails at login.
+        programs.fuse.enable = true;
       };
 
     homeManager =

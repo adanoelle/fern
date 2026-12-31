@@ -12,8 +12,7 @@ Current machines:
 
 - **fern** — x86_64 desktop workstation (AMD, Niri, pro audio, dev)
 - **yarrow** — Framework Laptop 13 Pro (Intel): art, game dev and
-  playtesting. hardware.nix is a placeholder until the machine is
-  installed; see book/src/machines/installing-yarrow.md
+  playtesting. Installed 2026-12-30; see book/src/machines/yarrow.md
 - **moss** — Apple Silicon laptop (Asahi) — parked: hardware.nix is still
   the installer placeholder and some aspects pull x86_64-only packages;
   see the comment in modules/hosts.nix
