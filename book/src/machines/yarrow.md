@@ -87,7 +87,7 @@ quirks come from the nixos-hardware import, not from the role.
 | `boot.kernelPackages` | `pkgs.linuxPackages_latest` | graphics, audio and power support for this platform is still landing upstream |
 | `hardware.graphics.enable` | `true` | Intel graphics on Mesa |
 | `sops.secrets` | empty | the machine has its own GitHub key, which can be revoked alone, so it is not a sops recipient |
-| `services.fprintd.enable` | `false` | see below |
+| Fingerprint reader | `fprintAuth` off for `greetd`, `login` and `swaylock` | sudo and polkit take a finger; the greeter and the lock screen take the password only; see below |
 | `battery-charge-limit` service | writes `80` to `BAT1/charge_control_end_threshold` at boot | spares the battery; see below |
 | `programs.niri.package` | `pkgs.niri` | nixpkgs build, as on fern |
 | System packages | `mesa-demos`, `vulkan-tools` | `glxinfo`, `vulkaninfo` |
@@ -114,7 +114,7 @@ of `audio-laptop`; see [Audio](../services/audio.md).
 | --- | --- | --- |
 | Full `music` layer | `game-audio` is the light set a laptop can take alone; the DAWs and plugin collection can follow later | one line in `provides.to-users.includes` |
 | `audio-studio` | it trades power for latency (performance governor, pinned quantum) | not for a machine on battery; use `studio-mode` |
-| Fingerprint reader | nixos-hardware turns `fprintd` on; it is forced off until it has been tried with tuigreet and the garden lock screen, where PAM would wait on the reader before accepting a password | remove the `services.fprintd.enable = false` line, then `fprintd-enroll` |
+| Fingerprint at the greeter and lock screen | nixos-hardware turns `fprintd` on, and sudo and polkit prompts use it once a finger is enrolled (`fprintd-enroll`). tuigreet and the garden lock screen (PAM service `swaylock`) are left out: PAM would wait on the reader before accepting a password, and neither shows a prompt for it | remove the matching `fprintAuth = false` line in `modules/host-yarrow.nix` |
 | `homelab`, `monitoring`, `teams` | fern's roles and extras | — |
 
 ## Rebuilding

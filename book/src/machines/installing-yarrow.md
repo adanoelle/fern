@@ -141,10 +141,9 @@ plan it instead of doing it mid-install.
 
 ## Afterwards
 
-- **Fingerprint reader**: disabled in `modules/host-yarrow.nix` until
-  it has been tried with tuigreet and the garden lock. Remove the
-  `services.fprintd.enable = false` line to try it, then
-  `fprintd-enroll`.
+- **Fingerprint reader**: `fprintd-enroll` enrols a finger; sudo and
+  polkit prompts then accept it. The greeter and the lock screen stay
+  password-only; see [yarrow](yarrow.md#what-it-deliberately-leaves-out).
 - **Recording with an interface**: `studio-mode on` forces 48 kHz and a
   128-frame buffer (`studio-mode on <frames>` for another size);
   `studio-mode off` returns to the defaults. See
