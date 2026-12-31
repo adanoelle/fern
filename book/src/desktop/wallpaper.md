@@ -30,8 +30,8 @@ palette and picked up automatically.
 - The painting last chosen for each study is remembered in
   `~/.local/state/garden-study/`.
 
-niri's window borders take the palette at build time
-([Garden](garden.md#build-time-palette)), so they do not follow.
+niri's window borders follow the palette too
+([Garden](garden.md#build-time-palette)).
 
 ## Commands and binds
 

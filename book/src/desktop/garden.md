@@ -53,14 +53,16 @@ than hex:
 
 | Consumer | File |
 | -------- | ---- |
-| niri window borders, including the host-tier rules | `modules/desktop/niri.nix` |
+| niri window borders, until garden-themes has written its own | `modules/desktop/niri.nix` |
 | fish prompt | `modules/shells/fish.nix` |
 | delta | `modules/cli/delta.nix` |
 | lazygit base theme | `modules/cli/lazygit.nix` |
 
 They change only on a rebuild, and only when the locked garden-shell
 revision changes its active palette. Switching palette at run time does
-not touch them.
+not touch them. The exception is niri's borders: the config ends with an
+optional include of `~/.config/garden/themes/niri/garden.kdl`, which niri
+watches, so they follow the palette at run time.
 
 ## Run-time theming
 
@@ -130,9 +132,14 @@ settings, notifications, power menu, lock and screenshots. The one bind
 table is in [Niri](niri.md#keybinds). Idle and before-sleep locking go
 through the same `lock` call.
 
-Fonts are installed by `den.aspects.fonts` (`modules/fonts.nix`): M PLUS
-1 as the default sans-serif and serif, IBM Plex Mono as the default
-monospace.
+Fonts are installed by `den.aspects.fonts` (`modules/fonts.nix`): Inter as
+the default sans-serif, Commit Mono as the default monospace. M PLUS 1
+stays for Japanese and as the default serif.
+
+The shell picks its text sizes and bar height by the width of each
+output. Terminal size and window gaps are per host
+(`modules/desktop/measures.nix`): `measures-laptop` on yarrow (10 pt),
+`measures-desk` on fern (16 px gaps).
 
 ## Key files
 

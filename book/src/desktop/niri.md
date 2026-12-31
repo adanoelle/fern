@@ -47,8 +47,8 @@ At startup niri spawns `xwayland-satellite`, the garden shell
 
 ## Layout
 
-Gaps of 2 px, a 1 px border in the palette's `border` /
-`border-sub` colours, no focus ring. New columns take half the output;
+Gaps of 12 px (16 on fern), a 1 px border in the palette's `text-2` when
+focused and `border` when not, no focus ring. New columns take half the output;
 `Mod+R` cycles 50 %, 75 % and 100 %. The view centres the focused
 column only when it would otherwise overflow. Client-side decorations
 are declined, focus follows the mouse, and the touchpad uses tap,

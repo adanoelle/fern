@@ -10,9 +10,10 @@ let
   fontPackages =
     pkgs: with pkgs; [
       # Garden typography
-      mplus-outline-fonts.githubRelease # M PLUS 1 (UI sans-serif)
-      ibm-plex # IBM Plex Mono (terminal, data), IBM Plex Sans
-      commit-mono # Commit Mono — neutral, minimal mono (commitmono.com)
+      inter # Inter (UI sans-serif), as in Ada's own tools
+      commit-mono # Commit Mono (terminal, data); its family is "CommitMono"
+      mplus-outline-fonts.githubRelease # M PLUS 1 (Japanese, after Inter)
+      ibm-plex # IBM Plex Mono (presenterm), IBM Plex Sans
       liberation_ttf # Liberation Sans — open, metric-compatible with Arial
 
       # Nerd Font fallbacks (icons)
@@ -22,6 +23,7 @@ let
 
   defaultFonts = {
     monospace = [
+      "CommitMono"
       "IBM Plex Mono"
       "FiraCode Nerd Font"
       "JetBrainsMono Nerd Font"
@@ -31,6 +33,7 @@ let
     # mplus-outline-fonts ships the newer M PLUS 1 family; "1p" was the
     # older OSDN family and matched nothing.
     sansSerif = [
+      "Inter"
       "M PLUS 1"
       "DejaVu Sans"
     ];

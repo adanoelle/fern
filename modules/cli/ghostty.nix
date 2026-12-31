@@ -1,12 +1,12 @@
 _: {
   den.aspects.ghostty.homeManager =
-    { config, ... }:
+    { config, lib, ... }:
     {
       programs.ghostty = {
         enable = true;
         settings = {
           font-family = "FiraCode Nerd Font";
-          font-size = 11;
+          font-size = lib.mkDefault 11;
           # Garden includes, both written outside the store and reloaded
           # via SIGUSR2; `?` makes each optional. Colours: the active
           # palette, from garden-themes (no `theme` is set, so without

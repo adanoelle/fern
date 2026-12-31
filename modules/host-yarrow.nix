@@ -36,6 +36,8 @@
       garden.shell
       den.aspects.ada-dev
       den.aspects.niri
+      # Text sized for the 13" panel
+      den.aspects.measures-laptop
       # The chrome key pointer
       den.aspects.cursor
       # Painted wallpapers: the active palette picks the painter

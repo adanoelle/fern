@@ -27,6 +27,8 @@
       den.aspects.ada-desktop
       den.aspects.ada-dev
       den.aspects.niri
+      # Gaps sized for desk monitors
+      den.aspects.measures-desk
       # External monitors: brightness keys go through DDC/CI
       den.aspects.brightness-ddc
       # Capture tools for the garden shell's screenshot flow. Hosts that
