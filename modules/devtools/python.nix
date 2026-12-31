@@ -25,7 +25,6 @@ in
       {
         home.packages = with pkgs; [
           (freshUv pkgs)
-          rye
           ruff
           black
           pyright

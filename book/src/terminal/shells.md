@@ -22,7 +22,7 @@ see below for the work laptop.
 | `zsh` | `modules/shells/zsh.nix` | a mirror of the fish setup in plain zsh |
 | `starship` | `modules/shells/starship.nix` | prompt for nushell and zsh; off for fish |
 | `zoxide` | `modules/shells/zoxide.nix` | `z` / `zi` in fish and nushell |
-| `devenv` | `modules/shells/devenv.nix` | installs `devenv` from its flake input |
+| `devenv` | `modules/shells/devenv.nix` | installs `devenv` from nixpkgs |
 
 direnv is not part of this bundle. It is enabled (with nix-direnv) by the
 C/C++ toolchain aspect; see [C and C++](../toolchains/c-cpp.md).

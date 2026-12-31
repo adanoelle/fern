@@ -15,11 +15,9 @@ _: {
       ...
     }:
     let
-      # BeeRef's EXIF dependency fails its tests on the default Python
-      # (3.14) in this nixpkgs, so it is built against 3.13, where the
-      # dependencies come from the cache. Drop the override once
-      # `pkgs.beeref` builds on its own.
-      beeref = pkgs.beeref.override { python3Packages = pkgs.python313Packages; };
+      # nixpkgs builds BeeRef against Python 3.13; the icon path below
+      # follows that.
+      inherit (pkgs) beeref;
 
       niri = lib.getExe config.programs.niri.package;
 

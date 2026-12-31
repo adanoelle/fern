@@ -1,11 +1,13 @@
 # modules/shells/devenv.nix — devenv development environment manager
+#
+# From nixpkgs, not devenv's own flake: built against this flake's
+# nixpkgs, the flake's package (it bundles its own Nix and cachix) broke
+# whenever nixpkgs moved ahead of it, and nixpkgs carries the same
+# release from the binary cache.
 _: {
   den.aspects.devenv.homeManager =
-    { pkgs, inputs, ... }:
+    { pkgs, ... }:
     {
-      # Always add devenv; if you want a toggle, add an option here.
-      home.packages = [
-        inputs.devenv.packages.${pkgs.stdenv.hostPlatform.system}.devenv
-      ];
+      home.packages = [ pkgs.devenv ];
     };
 }
