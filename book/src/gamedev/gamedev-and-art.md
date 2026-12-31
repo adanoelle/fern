@@ -146,9 +146,6 @@ file.
   BeeRef if none is open (the `reference-board` command does the same).
 - The window opens floating, so it stays above the tiled painting
   application and can be dragged beside the canvas.
-- BeeRef is built against Python 3.13, because one of its dependencies
-  fails its tests on the default Python in the pinned nixpkgs. The
-  module's comment says when the override can go.
 
 ## Colour picker
 

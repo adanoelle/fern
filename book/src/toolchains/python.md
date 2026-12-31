@@ -1,7 +1,7 @@
 # Python
 
 > Python 3.13 on the NixOS hosts, `uv` from a separate fresh nixpkgs
-> input, plus rye, ruff, black, pyright, IPython and JupyterLab for the
+> input, plus ruff, black, pyright, IPython and JupyterLab for the
 > user. Helix uses pyright.
 
 **Goes on:** fern, yarrow, work laptop (through the `devtools` bundle in
@@ -15,7 +15,7 @@ only.
 | Side         | Packages |
 | ------------ | -------- |
 | NixOS        | `python313`, `uv` |
-| home-manager | `uv`, `rye`, `ruff`, `black`, `pyright`, `python313Packages.ipython`, `python313Packages.jupyterlab` |
+| home-manager | `uv`, `ruff`, `black`, `pyright`, `python313Packages.ipython`, `python313Packages.jupyterlab` |
 
 The bare interpreter is on the NixOS side only. On the work laptop this
 aspect provides `uv` and the tools, and `uv` manages interpreters per

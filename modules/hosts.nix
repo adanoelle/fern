@@ -20,7 +20,7 @@
     # and unfree packages resolve.
     pkgs = withSystem "x86_64-linux" ({ pkgs, ... }: pkgs);
     # den's default instantiate passes no extraSpecialArgs; several
-    # homeManager sides (e.g. devtools/devenv.nix) take `inputs`.
+    # homeManager sides take `inputs`.
     instantiate =
       { pkgs, modules }:
       inputs.home-manager.lib.homeManagerConfiguration {

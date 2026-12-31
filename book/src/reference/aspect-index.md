@@ -160,7 +160,7 @@ All in the `shells` bundle.
 | `zsh` | `modules/shells/zsh.nix` | home | zsh mirroring the fish setup in a portable `~/.zshrc` | every machine |
 | `starship` | `modules/shells/starship.nix` | home | Starship prompt | every machine |
 | `zoxide` | `modules/shells/zoxide.nix` | home | zoxide directory jumper | every machine |
-| `devenv` | `modules/shells/devenv.nix` | home | devenv from its flake input | every machine |
+| `devenv` | `modules/shells/devenv.nix` | home | devenv from nixpkgs | every machine |
 
 ## User aspects: git
 
