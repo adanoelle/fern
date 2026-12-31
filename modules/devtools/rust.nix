@@ -45,14 +45,20 @@ in
         stable = toolchainFor pkgs;
       in
       {
-        home.packages = [
-          stable
-          pkgs.rust-analyzer
-          pkgs.cargo-audit
-          pkgs.cargo-deny
-        ];
+        home = {
+          packages = [
+            stable
+            pkgs.rust-analyzer
+            pkgs.cargo-audit
+            pkgs.cargo-deny
+          ];
 
-        home.sessionVariables.RUST_SRC_PATH = srcPath stable;
+          sessionVariables.RUST_SRC_PATH = srcPath stable;
+
+          # Where `cargo install` puts programs, such as cairn and mise
+          # (`just install` in their checkouts).
+          sessionPath = [ "$HOME/.cargo/bin" ];
+        };
       };
   };
 }

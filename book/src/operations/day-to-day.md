@@ -52,12 +52,12 @@ aspect points at `~/src/fern`.
 | `just test-trace` | `nh os test . -- --show-trace` | Same, with a full evaluation trace |
 | `just dry` | `nh os build . -- --dry-run` | Evaluate and list what would be built or fetched; builds nothing |
 | `just rollback` | `sudo nixos-rebuild switch --rollback` | Switch to the previous generation |
-| `just bootstrap` | `sudo nixos-rebuild test --flake .#fern` | Test build without `nh` |
+| `just bootstrap` | `sudo nixos-rebuild test --flake .#<hostname>` | Test build without `nh` |
 
 `nh os` picks the `nixosConfigurations` entry that matches the
 machine's hostname, so the same recipe works on fern and yarrow.
-`bootstrap` is the exception: it names `.#fern`. On another host, run
-the same command with that host's name.
+`bootstrap` does the same through `hostname`; on a machine that does not
+have its name yet, give it: `just bootstrap yarrow`.
 
 ### Inputs
 

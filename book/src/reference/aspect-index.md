@@ -130,6 +130,7 @@ otherwise.
 | `herdr` | `modules/cli/herdr.nix` | home | herdr agent-aware terminal multiplexer | every machine |
 | `hyfetch` | `modules/cli/hyfetch.nix` | home | hyfetch system summary | every machine |
 | `jq` | `modules/cli/jq.nix` | home | jq JSON processor | every machine |
+| `just` | `modules/cli/just.nix` | home | just command runner, for projects without a dev shell | every machine |
 | `kakoune` | `modules/cli/kakoune.nix` | home | Kakoune editor with garden colours | every machine |
 | `kitty` | `modules/cli/kitty.nix` | home | Kitty terminal | every machine |
 | `lazygit` | `modules/cli/lazygit.nix` | home | Garden theme overlay for lazygit | every machine |

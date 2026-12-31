@@ -107,7 +107,7 @@ compositor:
 | `rbw` | Bitwarden client; see [Password manager](../security/password-manager.md). |
 | `crypt` | Installs `age`. |
 | `kitty`, `ghostty` | Above. |
-| `duf`, `dust`, `fd`, `glow`, `jq`, `nix-diff`, `nix-tree`, `procs`, `ripgrep`, `tree` | Package only. |
+| `duf`, `dust`, `fd`, `glow`, `jq`, `just`, `nix-diff`, `nix-tree`, `procs`, `ripgrep`, `tree` | Package only. |
 
 Other files in `modules/cli/` (for example the database clients) are not
 in this bundle; they are included by the layers that need them.

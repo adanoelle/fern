@@ -43,6 +43,9 @@ both sides (`environment.variables` and `home.sessionVariables`). It
 points rust-analyzer at the standard library sources that the `rust-src`
 extension adds.
 
+`~/.cargo/bin` is on `PATH` (`home.sessionPath`), so what `cargo install`
+builds is found by name.
+
 There is no global `RUSTFLAGS`. An environment `RUSTFLAGS` replaces every
 project's own `.cargo/config.toml` rustflags, so size, CPU-specific or
 linker flags set here would override release profiles, tie binaries to

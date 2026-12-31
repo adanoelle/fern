@@ -9,7 +9,8 @@
 > how fern uses it.
 
 **Goes on:** `garden.terminal` on fern, yarrow and the work laptop;
-`garden.shell` (the QML shell and its helpers) on the work laptop only.
+`garden.shell` (the QML shell and its helpers) on yarrow and the work
+laptop.
 
 ## The namespace
 
