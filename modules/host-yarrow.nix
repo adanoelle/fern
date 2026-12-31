@@ -91,10 +91,16 @@
         # register its host key in .sops.yaml first, then remove this.
         sops.secrets = lib.mkForce { };
 
-        # nixos-hardware turns the fingerprint reader on. Off until it
-        # has been tried with tuigreet and the garden lock screen, where
-        # PAM would wait on the reader before accepting a password.
-        services.fprintd.enable = false;
+        # nixos-hardware turns the fingerprint reader on (fprintd). It
+        # is used for sudo and polkit prompts only. The greeter and the
+        # garden lock screen (PAM service "swaylock") stay password-only:
+        # there PAM would wait on the reader before accepting a password,
+        # and neither shows a prompt for it. Enrol with `fprintd-enroll`.
+        security.pam.services = {
+          greetd.fprintAuth = false;
+          login.fprintAuth = false;
+          swaylock.fprintAuth = false;
+        };
 
         # Stop charging at 80% to spare the battery. The EC limit is
         # exposed as charge_control_end_threshold by the framework_laptop
