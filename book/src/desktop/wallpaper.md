@@ -50,6 +50,22 @@ through `garden-themes apply --name` otherwise.
 Each new painting is announced by its placard: a transient notification
 with title, painter, year and collection.
 
+## Underpainting
+
+Every painting also has a grey rendition, its values gathered around
+middle grey. The garden shell fades it in over the wallpaper on a channel
+whose `modes` in `~/.config/garden/settings.json` include
+`underpainting`:
+
+```json
+"studio": { "modes": ["standard-bar", "underpainting"] }
+```
+
+`garden-wallpaper` writes the directory of the current grey rendition to
+`~/.local/state/garden/underpainting`, which the shell watches. A layer
+rule puts the shell's `garden-underpainting` surface in niri's backdrop
+with the wallpaper, so the picture stays still while channels move.
+
 ## Renditions and crops
 
 Every painting is rendered twice by ImageMagick in a Nix derivation:
