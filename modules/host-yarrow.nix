@@ -36,6 +36,8 @@
       garden.shell
       den.aspects.ada-dev
       den.aspects.niri
+      # A job per channel, with a plain ground for art, and zen mode
+      den.aspects.channels-yarrow
       # Text sized for the 13" panel
       den.aspects.measures-laptop
       # The chrome key pointer

@@ -195,6 +195,8 @@ All in the `git-suite` bundle.
 | `screen-recorder` | `modules/desktop/screen-recorder.nix` | home | Record a clip of part of the screen on `Mod+Shift+R`; MP4 in `~/recordings` | work laptop |
 | `garden-app` | `modules/desktop/garden-app.nix` | home | The Garden collection app on `Mod+C` | work laptop, yarrow |
 | `zen` | `modules/desktop/zen.nix` | home | Zen browser as the default browser | every machine |
+| `zen-mode` | `modules/desktop/zen-mode.nix` | home | `Mod+Z`: one centred window on its own workspace | work laptop, yarrow |
+| `channels-yarrow` | `modules/desktop/channels-yarrow.nix` | home | yarrow's channels and application placement | yarrow |
 | `chromium` | `modules/desktop/chromium.nix` | home | ungoogled-chromium with Wayland flags | fern, yarrow |
 | `bitwarden` | `modules/desktop/bitwarden.nix` | both | Bitwarden desktop; permits its end-of-life electron | fern, yarrow |
 | `screenshot` | `modules/desktop/screenshot.nix` | home | Capture tools (`grim`, `slurp`, `satty`, `wl-clipboard`) and satty defaults for the garden shell's screenshot flow, on hosts without `garden.shell` | fern |
