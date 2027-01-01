@@ -1,17 +1,18 @@
 # modules/desktop/channels-yarrow.nix — yarrow's channels
 #
-# Same keys as the shared set (niri.nix), with one job per channel:
+# One job per channel, in bar order. The keys differ from the shared set
+# in niri.nix:
 #
 #   0 zen       one window, centred on the wallpaper (zen-mode.nix)
-#   1 studio    making images, on plain grey instead of the painting
+#   1 source    projects
 #   2 research  reading and collecting
 #   3 writing   documents
-#   4 music     sound
-#   5 code      projects (the shared set has "system" here)
+#   4 studio    making images, on a grey version of the painting
+#   5 music     sound
 #
 # An application listed under a channel opens there and takes you with
 # it. Nothing is started by visiting a channel. Terminals open wherever
-# you are, apart from the one at login, which opens on code. btop is a
+# you are, apart from the one at login, which opens on source. btop is a
 # floating window on Mod+T.
 #
 # On trial here; if it works out it moves into niri.nix for every host.
@@ -19,9 +20,15 @@
 let
   inherit (inputs.niri.lib) kdl;
 
-  # Middle grey, L* 50, with the slight warmth of the neutral palettes: a
-  # ground that doesn't push the eye towards any colour.
-  studioGround = "#777675";
+  # Mod+1 onwards. zen comes before them, on Mod+0.
+  channels = [
+    "source"
+    "research"
+    "writing"
+    "studio"
+    "music"
+  ];
+  order = [ "zen" ] ++ channels;
 
   apps = {
     studio = [
@@ -75,25 +82,43 @@ in
             exec kitty --class btop -e btop
           '';
         };
+        # Put the channels of a running session in order. niri reads the
+        # order from its config only when it starts; a reload puts new
+        # workspaces first.
+        channel-order = pkgs.writeShellApplication {
+          name = "channel-order";
+          runtimeInputs = [ config.programs.niri.package ];
+          text = ''
+            if [ -z "''${NIRI_SOCKET:-}" ]; then
+              for s in "''${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"/niri.*.sock; do
+                if NIRI_SOCKET="$s" niri msg version >/dev/null 2>&1; then
+                  export NIRI_SOCKET="$s"
+                  break
+                fi
+              done
+            fi
+            [ -n "''${NIRI_SOCKET:-}" ] || exit 0
+
+            i=1
+            for name in ${lib.escapeShellArgs order}; do
+              niri msg action move-workspace-to-index --reference "$name" "$i" || true
+              i=$((i + 1))
+            done
+          '';
+        };
       in
       {
-        # niri takes a layout per workspace, but niri-flake's settings
-        # have no option for it, and a workspace can only be declared
-        # once. So the whole list is written here as KDL, in bar order.
+        home.packages = [ channel-order ];
+
+        # Give niri a moment to reload the new config first.
+        home.activation.channelOrder = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
+          run sh -c 'sleep 2; exec ${lib.getExe channel-order}' || true
+        '';
+
+        # The shared set names its workspaces differently, so the whole
+        # list is written here, in bar order.
         programs.niri.settings.workspaces = lib.mkForce { };
-        programs.niri.config =
-          map (name: kdl.leaf "workspace" name) [ "zen" ]
-          ++ [
-            (kdl.node "workspace" "studio" [
-              (kdl.plain "layout" [ (kdl.leaf "background-color" studioGround) ])
-            ])
-          ]
-          ++ map (name: kdl.leaf "workspace" name) [
-            "research"
-            "writing"
-            "music"
-            "code"
-          ];
+        programs.niri.config = map (kdl.leaf "workspace") order;
 
         programs.niri.settings = {
           spawn-at-startup = lib.mkForce [
@@ -109,10 +134,14 @@ in
           ];
 
           binds = {
-            "Mod+5".action = lib.mkForce { focus-workspace = "code"; };
-            "Mod+Shift+5".action = lib.mkForce { move-window-to-workspace = "code"; };
             "Mod+T".action.spawn = [ (lib.getExe btop-toggle) ];
-          };
+          }
+          // lib.mergeAttrsList (
+            lib.imap1 (i: name: {
+              "Mod+${toString i}".action = lib.mkForce { focus-workspace = name; };
+              "Mod+Shift+${toString i}".action = lib.mkForce { move-window-to-workspace = name; };
+            }) channels
+          );
 
           # After the shared rules: in niri the later rule wins.
           window-rules = lib.mkAfter (
@@ -129,7 +158,7 @@ in
                     app-id = "^kitty$";
                   }
                 ];
-                open-on-workspace = "code";
+                open-on-workspace = "source";
                 open-focused = true;
               }
               {

@@ -40,8 +40,8 @@ instead:
 
 Five named workspaces act as channels: `studio`, `research`, `writing`,
 `music`, `system`. Binds and window rules refer to them by name.
-yarrow has `code` in place of `system`, and its own startup and
-placement rules; see [yarrow](../machines/yarrow.md#channels).
+yarrow has its own set and order, with `source` in place of `system`,
+and its own startup and placement rules; see [yarrow](../machines/yarrow.md#channels).
 
 At startup niri spawns `xwayland-satellite`, the garden shell
 (`qs -c garden`), a kitty (placed on `research` by a window rule) and
