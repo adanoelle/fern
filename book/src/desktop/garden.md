@@ -118,6 +118,8 @@ Three things to know:
 - **Dark and light follow the palette.** `garden-themes apply` sets the
   desktop's `color-scheme` preference to match, so a light palette
   gives light dialogs.
+- **On yarrow Krita stays on `neutral-dark`** instead of following the
+  palette.
 - **Krita needs choosing once.** Pick **Garden** under Settings →
   Themes. The scheme keeps that name for every palette.
 

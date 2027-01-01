@@ -169,7 +169,8 @@ Zen holds one window at a time: sending another one there returns the
 current occupant first. Widths are stored as percentages of the output
 in `$XDG_RUNTIME_DIR/niri-zen/`, so a pane keeps its proportions when
 the workspace moves between screens. The scripts are `niri-zen`,
-`niri-zen-fit` and `niri-cycle-width`.
+`niri-zen-fit` and `niri-cycle-width`, in the `zen-mode` aspect
+(`modules/desktop/zen-mode.nix`), which yarrow uses too.
 
 Outside zen, `layout.always-center-single-column` centres a column that
 is alone on its workspace; two or more columns scroll as on the other

@@ -79,6 +79,32 @@ quirks come from the nixos-hardware import, not from the role.
 | `obs` | OBS Studio with capture plugins | recording playtests and process videos; hardware encoding through VA-API |
 | `record-backups` | a timer that copies the Mise and Cairn records every day into `backups` beside each | the records live on this machine; the copies are on the same disk, so they cover a mistake and not a lost disk |
 
+## Channels
+
+yarrow is trying out its own set (`modules/desktop/channels-yarrow.nix`).
+`Mod+<key>` goes to a channel and `Mod+Shift+<key>` sends the focused
+window there (not for zen).
+
+| Key | Channel | For | Opens there |
+| --- | ------- | --- | ----------- |
+| `0` | zen | one centred window | whatever `Mod+Z` sends; see [zen mode](work-laptop.md#zen-mode) |
+| `1` | source | projects | the terminal started at login |
+| `2` | research | reading and collecting | Zen, Garden, Zathura |
+| `3` | writing | documents | LibreOffice |
+| `4` | studio | making images | Krita, Aseprite, Inkscape, GIMP, Pigment, BeeRef |
+| `5` | music | sound | REAPER, Furnace |
+
+- Opening one of these applications goes to its channel. Visiting a
+  channel starts nothing. Other windows open wherever you are.
+- studio shows the current painting in soft greys, its underpainting, so
+  that colour is judged against neutral (see
+  [Painted wallpapers](../desktop/wallpaper.md#underpainting)). Krita's interface uses the `neutral-dark` palette whatever
+  the desktop's palette is.
+- niri orders channels by its config only at login; a reload puts new
+  ones first. `channel-order` puts a running session in order, and every
+  switch runs it.
+- `Mod+T` opens btop in a floating window, and closes it again.
+
 ## Hardware facts in the host aspect
 
 | Setting | Value | Reason |
@@ -130,5 +156,6 @@ See [Day to day](../operations/day-to-day.md).
 | `modules/roles/laptop.nix` | the laptop role |
 | `modules/desktop/brightness-backlight.nix` | backlight keys |
 | `modules/desktop/idle-suspend.nix` | suspend when idle on battery |
+| `modules/desktop/channels-yarrow.nix` | channels, application placement, the studio ground |
 | `modules/audio/audio-laptop.nix` | virtual microphone and `studio-mode` |
 | `hosts/yarrow/hardware.nix` | generated hardware configuration |

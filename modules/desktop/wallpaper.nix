@@ -30,6 +30,11 @@
 # follows from the output's shape. A painting can instead bring `ready`
 # images, already cropped by the museum's IIIF server.
 #
+# Each rendition also comes in grey (underpainting/), for a channel where
+# colour is judged: the same painting, its values pulled in around middle
+# grey. The garden shell draws it over the wallpaper on channels with the
+# "underpainting" mode; garden-wallpaper tells it which painting is up.
+#
 # swaybg picks per output. It can only match the ultrawide by connector
 # name ("DP-2"): its make/model matching parses a "(name)" suffix niri's
 # wl_output description doesn't have. On another dock/port the monitor
@@ -128,6 +133,17 @@ _: {
                   ''
               )
           )
+          + ''
+            # Stretch the values, bring their mean to the middle, then keep
+            # only a narrow band around it.
+            mkdir $out/underpainting
+            for r in panel ultrawide; do
+              magick "$out/$r.jpg" -colorspace Gray -auto-level grey.miff
+              gamma=$(magick grey.miff -format '%[fx:log(mean)/log(0.5)]' info:)
+              magick grey.miff -gamma "$gamma" +level 33%,60% \
+                -quality 90 "$out/underpainting/$r.jpg"
+            done
+          ''
         );
 
       # <study>/<painting>/{ultrawide.jpg,panel.jpg,caption,placard,palette}, plus
@@ -241,7 +257,8 @@ _: {
           themes=${themesDir}
           current=""
           pid=""
-          mkdir -p "$state"
+          ground=${config.xdg.stateHome}/garden/underpainting
+          mkdir -p "$state" "$(dirname "$ground")"
 
           show() {
             local study painting dir old
@@ -262,6 +279,10 @@ _: {
               sleep 0.5
               kill "$old" 2>/dev/null || true
             fi
+            # For the shell's grey rendition. After the new swaybg is up:
+            # the shell then puts its own surface back on top of it.
+            echo "$dir/underpainting" > "$ground.tmp"
+            mv "$ground.tmp" "$ground"
           }
 
           while true; do
@@ -441,7 +462,10 @@ _: {
       programs.niri.settings.layout.background-color = "transparent";
       programs.niri.settings.layer-rules = [
         {
-          matches = [ { namespace = "^wallpaper$"; } ];
+          matches = [
+            { namespace = "^wallpaper$"; }
+            { namespace = "^garden-underpainting$"; }
+          ];
           place-within-backdrop = true;
         }
       ];
