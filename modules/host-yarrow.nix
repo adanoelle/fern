@@ -59,6 +59,8 @@
       den.aspects.gaming-hm
       # Recording playtests and process videos
       den.aspects.obs
+      # The kitchen: recipes and the week's meals, on Mod+M
+      den.aspects.mise-app
       # The kitchen and planning records, copied every day
       den.aspects.record-backups
     ];

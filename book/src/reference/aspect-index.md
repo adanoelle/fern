@@ -194,6 +194,7 @@ All in the `git-suite` bundle.
 | `color-picker` | `modules/desktop/color-picker.nix` | home | Pick a colour from the screen on `Mod+P`; hex code to the clipboard | work laptop, yarrow |
 | `screen-recorder` | `modules/desktop/screen-recorder.nix` | home | Record a clip of part of the screen on `Mod+Shift+R`; MP4 in `~/recordings` | work laptop |
 | `garden-app` | `modules/desktop/garden-app.nix` | home | The Garden collection app on `Mod+C` | work laptop, yarrow |
+| `mise-app` | `modules/desktop/mise-app.nix` | home | Mise, the kitchen: the window on `Mod+M` and the `mise` command | yarrow |
 | `zen` | `modules/desktop/zen.nix` | home | Zen browser as the default browser | every machine |
 | `zen-mode` | `modules/desktop/zen-mode.nix` | home | `Mod+Z`: one centred window on its own workspace | work laptop, yarrow |
 | `channels-yarrow` | `modules/desktop/channels-yarrow.nix` | home | yarrow's channels and application placement | yarrow |

@@ -5,30 +5,37 @@
 # command that writes a whole copy of it, named for the day, into
 # `backups` beside the record. This runs both once a day.
 #
-# The two tools are private repositories and are not packaged here: they
-# are built in their checkouts with `just install`, which puts them in
-# ~/.cargo/bin. A timer does nothing until both the command and the
-# record exist, so the aspect is safe on a machine that has neither yet.
+# Mise comes from its own flake, the same build as the window
+# (modules/desktop/mise-app.nix). Cairn is not packaged: it is built in
+# its checkout with `just install`, which puts it in ~/.cargo/bin. A timer
+# does nothing until both the command and the record exist, so the aspect
+# is safe on a machine that has neither yet.
 #
 # The copies are on the same disk as the records, so they cover a
 # mistake or a bad update and not a lost disk. A second copy of a day
 # replaces the first; nothing is ever pruned.
-_: {
+{ inputs, ... }:
+{
   den.aspects.record-backups.homeManager =
-    { config, ... }:
+    {
+      config,
+      lib,
+      pkgs,
+      ...
+    }:
     let
-      daily = name: record: {
+      daily = name: command: record: {
         services."${name}-backup" = {
           Unit = {
             Description = "A whole copy of the ${name} record, named for the day";
             ConditionPathExists = [
-              "%h/.cargo/bin/${name}"
+              command
               "${config.xdg.dataHome}/${name}/${record}"
             ];
           };
           Service = {
             Type = "oneshot";
-            ExecStart = "%h/.cargo/bin/${name} backup";
+            ExecStart = "${command} backup";
           };
         };
         timers."${name}-backup" = {
@@ -41,8 +48,10 @@ _: {
           Install.WantedBy = [ "timers.target" ];
         };
       };
-      mise = daily "mise" "kitchen.db";
-      cairn = daily "cairn" "atelier.db";
+      mise = daily "mise" (lib.getExe
+        inputs.mise.packages.${pkgs.stdenv.hostPlatform.system}.mise-cli
+      ) "kitchen.db";
+      cairn = daily "cairn" "%h/.cargo/bin/cairn" "atelier.db";
     in
     {
       systemd.user.services = mise.services // cairn.services;

@@ -387,6 +387,32 @@
         "type": "github"
       }
     },
+    "mise": {
+      "inputs": {
+        "flake-utils": [
+          "flake-utils"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "rust-overlay": [
+          "rust-overlay"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798838485,
+        "narHash": "sha256-TBr5hkLxrzToIhqIlQPL25Vopyq9sl521mEJ8MO3PWQ=",
+        "ref": "refs/heads/main",
+        "rev": "06ad24a947630ea4130fd122e798e88900af7a2c",
+        "revCount": 21,
+        "type": "git",
+        "url": "ssh://git@github.com/adanoelle/mise"
+      },
+      "original": {
+        "type": "git",
+        "url": "ssh://git@github.com/adanoelle/mise"
+      }
+    },
     "musnix": {
       "inputs": {
         "nixpkgs": [
@@ -686,6 +712,7 @@
         "herdr": "herdr",
         "home-manager": "home-manager",
         "import-tree": "import-tree_2",
+        "mise": "mise",
         "musnix": "musnix",
         "niri": "niri",
         "nixgl": "nixgl",
