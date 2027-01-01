@@ -28,6 +28,16 @@
       inputs.rust-overlay.follows = "rust-overlay";
     };
 
+    # The kitchen: recipes, a week's meals and their printed sheets. A
+    # private repository, so it is fetched over SSH; only hosts that
+    # include modules/desktop/mise-app.nix need to be able to.
+    mise = {
+      url = "git+ssh://git@github.com/adanoelle/mise";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.flake-utils.follows = "flake-utils";
+      inputs.rust-overlay.follows = "rust-overlay";
+    };
+
     devenv = {
       url = "github:cachix/devenv";
       inputs.nixpkgs.follows = "nixpkgs";

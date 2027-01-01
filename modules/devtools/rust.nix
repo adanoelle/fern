@@ -55,8 +55,8 @@ in
 
           sessionVariables.RUST_SRC_PATH = srcPath stable;
 
-          # Where `cargo install` puts programs, such as cairn and mise
-          # (`just install` in their checkouts).
+          # Where `cargo install` puts programs, such as cairn
+          # (`just install` in its checkout).
           sessionPath = [ "$HOME/.cargo/bin" ];
         };
       };
