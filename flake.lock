@@ -400,11 +400,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798842157,
-        "narHash": "sha256-XkcTj/ZR2XXux0QZ4gbfmvl0eJMOrWhO1xDcnqiLIcE=",
+        "lastModified": 1798859492,
+        "narHash": "sha256-sCN1VMnLrPuSBeUbAhZaEWRhBMcyvVSkOmlq7Q75/zA=",
         "ref": "refs/heads/main",
-        "rev": "cd57ec4977632193631d57acdd598ebf006dacb2",
-        "revCount": 25,
+        "rev": "777a5a88a1bf0ef7ea0e455572bdd4061b4c462e",
+        "revCount": 29,
         "type": "git",
         "url": "ssh://git@github.com/adanoelle/mise"
       },
